@@ -7,8 +7,11 @@
  * الاستخدام: node --env-file=.env --import tsx scripts/qa/check-blog-seed.ts
  */
 
+/// <reference types="node" />
+
 import 'dotenv/config';
-import mysql from 'mysql2/promise';
+import * as mysql from 'mysql2/promise';
+import type { FieldPacket } from 'mysql2/promise';
 
 interface BlogPostRow {
   slug: string;
@@ -31,6 +34,9 @@ if (!databaseUrl) {
   process.exit(1);
 }
 
+// TypeScript narrowing after the check
+const dbUrl: string = databaseUrl;
+
 const XSS_PATTERNS = [
   /<script/i,
   /<iframe/i,
@@ -41,7 +47,7 @@ const XSS_PATTERNS = [
 ];
 
 async function main() {
-  const connection = await mysql.createConnection(databaseUrl);
+  const connection = await mysql.createConnection(dbUrl);
 
   try {
     const [posts] = (await connection.query(
@@ -51,7 +57,7 @@ async function main() {
          FROM blogPosts p
          LEFT JOIN blogCategories c ON c.id = p.categoryId
         ORDER BY p.publishedAt DESC`
-    )) as [BlogPostRow[]];
+    )) as [BlogPostRow[], FieldPacket[]];
 
     const [categories] = (await connection.query(
       `SELECT c.name, COUNT(p.id) AS postCount
@@ -59,14 +65,14 @@ async function main() {
          LEFT JOIN blogPosts p ON p.categoryId = c.id
         GROUP BY c.id, c.name
         ORDER BY c.sortOrder ASC`
-    )) as [BlogCategoryRow[]];
+    )) as [BlogCategoryRow[], FieldPacket[]];
 
-    console.log(`\n📂 التصنيفات (${categories.length}):`);
+    console.warn(`\n📂 التصنيفات (${categories.length}):`);
     for (const category of categories) {
-      console.log(`   • ${category.name}: ${category.postCount} مقال`);
+      console.warn(`   • ${category.name}: ${category.postCount} مقال`);
     }
 
-    console.log(`\n📝 المقالات (${posts.length}):`);
+    console.warn(`\n📝 المقالات (${posts.length}):`);
 
     let issues = 0;
     for (const post of posts) {
@@ -98,18 +104,18 @@ async function main() {
 
       const mark = problems.length > 0 ? '❌' : '✅';
       const star = post.isFeatured === 'yes' ? '⭐' : '  ';
-      console.log(
+      console.warn(
         `   ${mark}${star} ${post.slug} | ${post.categoryName ?? '-'} | ` +
           `${post.readingTime} د | ${post.content.length} حرف${problems.length > 0 ? ` | ${problems.join('، ')}` : ''}`
       );
     }
 
-    console.log('');
+    console.warn('');
     if (issues > 0) {
       console.error(`❌ ${issues} مقال يحتاج مراجعة.`);
       process.exit(1);
     }
-    console.log(`✅ جميع المقالات (${posts.length}) سليمة ومُعقَّمة ومنشورة.`);
+    console.warn(`✅ جميع المقالات (${posts.length}) سليمة ومُعقَّمة ومنشورة.`);
   } finally {
     await connection.end();
   }

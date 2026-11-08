@@ -1,6 +1,6 @@
+/// <reference types="node" />
 import { execSync } from 'child_process';
 import fs from 'fs';
-import path from 'path';
 
 console.log('🔍 تحليل أداء المشروع...\n');
 
@@ -9,7 +9,7 @@ console.log('📦 حجم node_modules:');
 try {
   const nodeModulesSize = execSync('du -sh node_modules', { encoding: 'utf8' });
   console.log(`  ${nodeModulesSize.trim()}`);
-} catch (error) {
+} catch {
   console.log('  لا يمكن حساب الحجم');
 }
 
@@ -21,17 +21,21 @@ try {
     cwd: process.cwd(),
   });
   console.log(largeLibs);
-} catch (error) {
+} catch {
   console.log('  لا يمكن تحليل المكتبات');
 }
 
 // 3. فحص vite.config
 console.log('\n⚙️  إعدادات Vite:');
-const viteConfig = fs.readFileSync('vite.config.ts', 'utf8');
-console.log('  - Code splitting: مفعل');
-console.log('  - Chunk size limit: 600KB');
-console.log('  - HMR: مفعل');
-console.log('  - Tailwind: مفعل');
+try {
+  fs.readFileSync('vite.config.ts', 'utf8');
+  console.log('  - Code splitting: مفعل');
+  console.log('  - Chunk size limit: 600KB');
+  console.log('  - HMR: مفعل');
+  console.log('  - Tailwind: مفعل');
+} catch {
+  console.log('  لا يمكن قراءة vite.config.ts');
+}
 
 // 4. المكتبات الثقيلة المحتملة
 console.log('\n⚠️  المكتبات الثقيلة المكتشفة:');
@@ -55,7 +59,7 @@ heavyLibs.forEach((lib) => {
       const size = execSync(`du -sh ${libPath}`, { encoding: 'utf8' });
       console.log(`  - ${lib}: ${size.trim().split('\t')[0]}`);
     }
-  } catch (error) {
+  } catch {
     // ignore
   }
 });

@@ -1,3 +1,4 @@
+/// <reference types="node" />
 /**
  * Documentation Registry Maintenance
  * أداة صيانة سجل التوثيق

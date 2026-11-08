@@ -3,9 +3,11 @@
  * سكريبت إضافة بيانات الصفحة الرئيسية عبر API
  */
 
-const API_URL = 'http://localhost:3001';
+/// <reference types="node" />
 
-async function seedHomepageData() {
+const _API_URL = 'http://localhost:3001';
+
+export async function seedHomepageData() {
   try {
     console.log('🔄 جاري الاتصال بالسيرفر...');
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/// <reference types="node" />
 
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
@@ -15,7 +16,7 @@ const envVars = { ...process.env };
 let envContent = '';
 try {
   envContent = readFileSync(resolve('.env'), 'utf-8');
-} catch (error) {
+} catch {
   console.log('ℹ️  لم يُعثر على ملف .env؛ سيُستخدم إعداد بيئة التشغيل المدمج إن كان متاحاً.');
 }
 

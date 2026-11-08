@@ -1,3 +1,4 @@
+/// <reference types="node" />
 /**
  * Blog Tables Verification
  * التحقق من إنشاء جداول المدونة في قاعدة البيانات

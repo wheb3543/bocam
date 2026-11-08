@@ -1,3 +1,4 @@
+/// <reference types="node" />
 /**
  * Arabic Text Integrity Check
  * فحص سلامة النصوص العربية في الملفات المُولّدة

@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
@@ -21,10 +22,6 @@ function walk(directory) {
       files.push(entryPath);
   }
   return files;
-}
-
-function isTestFile(filePath) {
-  return /\.(test|spec)\.[^.]+$/.test(filePath);
 }
 
 function hasExportModifier(node) {

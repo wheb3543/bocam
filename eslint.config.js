@@ -203,7 +203,6 @@ export default [
       'eslint.config.js',
       // External tools and testing
       'postman/**',
-      'scripts/**',
       'tools/**',
       // Deployment and license files
       'patches/**',
@@ -212,5 +211,53 @@ export default [
       // Diagnostic scripts
       'check_tables.js',
     ],
+  },
+  {
+    files: ['scripts/**/*.{js,mjs,ts}'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'commonjs',
+      parser: tsparser,
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
+      globals: {
+        console: 'readonly',
+        process: 'readonly',
+        Buffer: 'readonly',
+        __dirname: 'readonly',
+        __filename: 'readonly',
+        require: 'readonly',
+        module: 'readonly',
+        exports: 'readonly',
+        global: 'readonly',
+        window: 'readonly',
+        document: 'readonly',
+        navigator: 'readonly',
+        localStorage: 'readonly',
+        sessionStorage: 'readonly',
+        URL: 'readonly',
+        URLSearchParams: 'readonly',
+        performance: 'readonly',
+      },
+    },
+    plugins: {
+      '@typescript-eslint': tseslint,
+    },
+    rules: {
+      'no-console': 'off',
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': ['warn', { 
+        argsIgnorePattern: '^_',
+        varsIgnorePattern: '^_',
+        ignoreRestSiblings: true 
+      }],
+      'no-undef': 'off',
+      'curly': 'off',
+      'prefer-const': 'warn',
+      'no-useless-assignment': 'warn',
+    },
   },
 ];

@@ -1,3 +1,4 @@
+/// <reference types="node" />
 /**
  * فحص تقسيم عبارات SQLMigration كما ينفّذها مشغّل الترحيلات فعلياً.
  * أداة تحقّق محلية: node scripts/qa/check-migration-statement-split.mjs [file...]
